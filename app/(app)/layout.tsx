@@ -17,10 +17,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar user={user} unreadCount={unreadCount} />
-      <main className="flex-1 max-w-5xl mx-auto w-full px-4 py-6">
+      <main className="flex-1 max-w-5xl mx-auto w-full px-4 pt-6 pb-[calc(5rem+env(safe-area-inset-bottom))]">
         {children}
       </main>
+      <Navbar unreadCount={unreadCount} />
     </div>
   )
 }

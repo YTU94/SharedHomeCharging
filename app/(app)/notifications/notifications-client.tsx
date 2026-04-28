@@ -31,6 +31,8 @@ interface NotificationsClientProps {
 
 export default function NotificationsClient({ notifications, userId }: NotificationsClientProps) {
   const [items, setItems] = useState(notifications)
+  const [isSigningOut, setIsSigningOut] = useState(false)
+  const [signOutError, setSignOutError] = useState('')
   const router = useRouter()
   const supabase = createClient()
 
@@ -50,20 +52,52 @@ export default function NotificationsClient({ notifications, userId }: Notificat
     router.refresh()
   }
 
+  async function handleSignOut() {
+    setIsSigningOut(true)
+    setSignOutError('')
+
+    const { error } = await supabase.auth.signOut()
+    if (error) {
+      setSignOutError('退出登录失败，请稍后重试')
+      setIsSigningOut(false)
+      return
+    }
+
+    router.replace('/auth/login')
+    router.refresh()
+  }
+
   const unreadCount = items.filter(n => !n.is_read).length
 
   return (
     <div className="flex flex-col gap-4">
-      {unreadCount > 0 && (
-        <div className="flex items-center justify-between">
-          <span className="text-sm text-muted-foreground">{unreadCount} 条未读</span>
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-sm text-muted-foreground">
+          {unreadCount > 0 ? `${unreadCount} 条未读` : '所有通知已读'}
+        </span>
+        <div className="flex items-center gap-3">
+          {unreadCount > 0 && (
+            <button
+              onClick={markAllRead}
+              className="text-sm font-medium text-primary hover:underline"
+            >
+              全部标为已读
+            </button>
+          )}
           <button
-            onClick={markAllRead}
-            className="text-sm text-primary hover:underline font-medium"
+            onClick={handleSignOut}
+            disabled={isSigningOut}
+            className="text-sm font-medium text-destructive hover:underline disabled:pointer-events-none disabled:opacity-60"
           >
-            全部标为已读
+            {isSigningOut ? '退出中...' : '退出登录'}
           </button>
         </div>
+      </div>
+
+      {signOutError && (
+        <p className="rounded-xl border border-destructive/20 bg-destructive/10 px-4 py-2 text-sm text-destructive">
+          {signOutError}
+        </p>
       )}
 
       {items.length === 0 ? (
