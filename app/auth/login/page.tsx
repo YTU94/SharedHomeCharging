@@ -17,6 +17,26 @@ export default function LoginPage() {
     e.preventDefault()
     setError('')
     setLoading(true)
+
+    const adminLogin = await fetch('/auth/admin-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    })
+    const adminResult = await adminLogin.json()
+
+    if (!adminLogin.ok) {
+      setError(adminResult.error ?? '管理员登录失败')
+      setLoading(false)
+      return
+    }
+
+    if (adminResult.admin) {
+      router.push('/')
+      router.refresh()
+      return
+    }
+
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) {
       setError(error.message)
