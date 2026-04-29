@@ -1,0 +1,5 @@
+node_modules
+miniprogram/**/*.js
+miniprogram/**/*.js.map
+!miniprogram/**/*.config.js
+.DS_Store

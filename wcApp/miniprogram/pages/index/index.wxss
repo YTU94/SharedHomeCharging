@@ -1,0 +1,57 @@
+.hero {
+  background: #2563eb;
+  color: #ffffff;
+  border-radius: 32rpx;
+  padding: 56rpx 32rpx;
+  text-align: center;
+}
+.hero-icon {
+  width: 96rpx; height: 96rpx; border-radius: 28rpx;
+  background: rgba(255,255,255,0.18);
+  font-size: 48rpx;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24rpx;
+}
+.hero-title { font-size: 44rpx; font-weight: 700; margin-bottom: 16rpx; }
+.hero-desc { font-size: 26rpx; opacity: 0.85; line-height: 1.6; }
+.hero-stats { margin-top: 24rpx; opacity: 0.8; font-size: 24rpx; }
+.hero-count { font-weight: 700; opacity: 1; }
+
+.entry-grid {
+  display: flex;
+  gap: 20rpx;
+}
+.entry-card {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx 28rpx;
+  border: 2rpx solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.entry-icon {
+  width: 72rpx; height: 72rpx; border-radius: 20rpx;
+  font-size: 38rpx;
+  display: flex; align-items: center; justify-content: center;
+}
+.entry-icon-primary { background: #dbeafe; color: #1d4ed8; }
+.entry-icon-accent { background: #d1fae5; color: #047857; }
+.entry-title { font-size: 32rpx; font-weight: 700; }
+.entry-desc { font-size: 24rpx; color: #71717a; line-height: 1.5; }
+.entry-link { font-size: 26rpx; font-weight: 500; }
+.entry-link-primary { color: #2563eb; }
+.entry-link-accent { color: #047857; }
+
+.step {
+  margin-bottom: 18rpx;
+}
+.step-no {
+  font-size: 40rpx; font-weight: 700; color: #cbd5e1;
+}
+.step-title { font-weight: 600; margin-top: 4rpx; }
+
+.fee { background: #f1f5f9; border: none; }
+.fee-item { font-size: 26rpx; color: #334155; line-height: 1.7; margin-bottom: 4rpx; }
+.bold { font-weight: 600; color: #18181b; }

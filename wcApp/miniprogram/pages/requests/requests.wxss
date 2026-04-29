@@ -1,0 +1,69 @@
+.tabs {
+  background: #f4f4f5;
+  border-radius: 18rpx;
+  padding: 6rpx;
+  display: flex;
+  gap: 6rpx;
+  width: fit-content;
+}
+.tab-item {
+  padding: 14rpx 28rpx;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+  color: #71717a;
+  position: relative;
+}
+.tab-active {
+  background: #ffffff;
+  color: #18181b;
+  font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+.tab-num { color: #71717a; font-size: 22rpx; margin-left: 4rpx; }
+.badge-red {
+  background: #dc2626;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
+  margin-left: 8rpx;
+}
+
+.empty-state { text-align: center; padding: 80rpx 24rpx; }
+.empty-title { font-weight: 600; font-size: 30rpx; }
+
+.bold { font-weight: 600; color: #18181b; }
+.small { font-size: 22rpx; }
+.brand { font-size: 30rpx; font-weight: 700; color: #18181b; margin-right: 12rpx; }
+.avatar {
+  width: 48rpx; height: 48rpx; border-radius: 24rpx;
+  background: #dbeafe; color: #1d4ed8;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24rpx; font-weight: 700;
+  margin-right: 12rpx;
+}
+
+.reply-box {
+  background: #f4f4f5;
+  border-radius: 16rpx;
+  padding: 18rpx 24rpx;
+  font-size: 26rpx;
+  color: #475569;
+  margin-top: 12rpx;
+}
+
+.contact-box {
+  border-radius: 16rpx;
+  padding: 18rpx 24rpx;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+}
+.success-box { background: rgba(16, 185, 129, 0.1); }
+.success-text { color: #047857; }
+.danger-box { background: rgba(220, 38, 38, 0.08); }
+.danger-text { color: #b91c1c; }
+.phone { font-family: monospace; font-size: 30rpx; }
+
+.action-block { margin-top: 12rpx; }
+
+.flex1 { flex: 1; }

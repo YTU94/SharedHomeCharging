@@ -1,0 +1,35 @@
+.brand { font-size: 32rpx; font-weight: 700; color: #18181b; margin-right: 12rpx; }
+
+.btn-add {
+  background: #2563eb;
+  color: #fff;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+  padding: 0 20rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80rpx 32rpx;
+}
+.empty-title { font-size: 30rpx; font-weight: 600; margin-bottom: 12rpx; }
+
+.toggle-wrap { display: flex; flex-direction: column; align-items: flex-end; }
+.small { font-size: 22rpx; }
+
+.fee-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 18rpx;
+}
+.fee-cell { flex: 1; }
+.fee-val { font-weight: 600; color: #18181b; font-size: 26rpx; }
+.price-blue { color: #2563eb; }
+.fee-divider { width: 2rpx; height: 56rpx; background: #e5e7eb; }
+
+.slots { margin-top: 16rpx; }
+
+.flex1 { flex: 1; }

@@ -1,0 +1,28 @@
+.bold { font-weight: 600; color: #18181b; }
+.small { font-size: 22rpx; }
+.flex1 { flex: 1; }
+.price-blue { color: #2563eb; }
+
+.hint {
+  background: #f1f5f9;
+  border-radius: 16rpx;
+  padding: 16rpx 20rpx;
+  font-size: 24rpx;
+  color: #475569;
+  margin-top: 16rpx;
+}
+
+.slot-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+.slot-day { flex: 1; }
+.slot-time { width: 160rpx; }
+.slot-del {
+  width: 56rpx; height: 56rpx; border-radius: 28rpx;
+  background: #fee2e2; color: #b91c1c;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32rpx; flex-shrink: 0;
+}

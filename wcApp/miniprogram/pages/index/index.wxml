@@ -1,0 +1,58 @@
+<view class="page">
+  <!-- Hero -->
+  <view class="hero">
+    <view class="hero-icon">⚡</view>
+    <view class="hero-title">家充共享平台</view>
+    <view class="hero-desc">
+      共享您的家用充电桩，让邻居也能便捷低价充电。
+      按电费结算，每度电额外获得 0.2~0.3 元服务费。
+    </view>
+    <view wx:if="{{chargerCount > 0}}" class="hero-stats">
+      当前平台共有 <text class="hero-count">{{chargerCount}}</text> 个可用家充
+    </view>
+  </view>
+
+  <!-- 两个入口 -->
+  <view class="entry-grid">
+    <view class="entry-card" bindtap="goShare">
+      <view class="entry-icon entry-icon-primary">⇋</view>
+      <view class="entry-title">共享家充</view>
+      <view class="entry-desc">发布您的家用充电桩信息，设置可用时段和服务费，开始接受租用申请。</view>
+      <view class="entry-link entry-link-primary">立即发布 ›</view>
+    </view>
+    <view class="entry-card" bindtap="goRent">
+      <view class="entry-icon entry-icon-accent">🔌</view>
+      <view class="entry-title">租用家充</view>
+      <view class="entry-desc">浏览附近的共享家充，按品牌、时段筛选，发起租用申请，低价充电。</view>
+      <view class="entry-link entry-link-accent">查看列表 ›</view>
+    </view>
+  </view>
+
+  <!-- 如何运作 -->
+  <view class="card">
+    <view class="section-title" style="margin-bottom: 16rpx;">如何运作</view>
+    <view class="step">
+      <view class="step-no">01</view>
+      <view class="step-title">发布家充</view>
+      <view class="muted">填写充电桩信息、车位号、可用时段，开启共享。</view>
+    </view>
+    <view class="step">
+      <view class="step-no">02</view>
+      <view class="step-title">接受申请</view>
+      <view class="muted">租用方发起申请，您审核通过后双方建立联系。</view>
+    </view>
+    <view class="step">
+      <view class="step-no">03</view>
+      <view class="step-title">费用结算</view>
+      <view class="muted">按实际用电量结算，电费 + 每度 0.2~0.3 元服务费。</view>
+    </view>
+  </view>
+
+  <!-- 费用说明 -->
+  <view class="card fee">
+    <view class="section-title" style="margin-bottom: 12rpx;">费用说明</view>
+    <view class="fee-item">• <text class="bold">电费</text>：按当地电网价格结算，由车主设定（如 0.6 元/度）</view>
+    <view class="fee-item">• <text class="bold">服务费</text>：车主额外收取 0.2~0.3 元/度，作为设备使用补偿</view>
+    <view class="fee-item">• <text class="bold">示例</text>：充 30 度电，电费 0.6 + 服务费 0.25 = 0.85 元/度，共 25.5 元</view>
+  </view>
+</view>

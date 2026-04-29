@@ -1,0 +1,32 @@
+.bold { font-weight: 700; color: #18181b; }
+.brand { font-size: 32rpx; font-weight: 700; color: #18181b; margin-right: 12rpx; }
+
+.filter-card {
+  display: flex;
+  align-items: flex-end;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+.filter-item {
+  flex: 1;
+  min-width: 280rpx;
+}
+.small { font-size: 22rpx; }
+.link-row { width: 100%; text-align: right; }
+
+.charger-card { display: flex; flex-direction: column; gap: 16rpx; }
+.price-block { text-align: right; min-width: 120rpx; }
+.slots { display: flex; flex-wrap: wrap; }
+
+.owner-row {
+  border-top: 2rpx solid #e5e7eb;
+  padding-top: 16rpx;
+}
+.avatar {
+  width: 56rpx; height: 56rpx; border-radius: 28rpx;
+  background: #dbeafe; color: #1d4ed8;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+
+.empty-title { font-weight: 600; font-size: 30rpx; }

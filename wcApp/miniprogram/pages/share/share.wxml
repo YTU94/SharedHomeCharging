@@ -1,0 +1,72 @@
+<view class="page">
+  <view class="between">
+    <view>
+      <view class="section-title">我的共享家充</view>
+      <view class="muted">管理您发布的充电桩</view>
+    </view>
+    <button class="btn-add" size="mini" bindtap="goNew">+ 发布家充</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+
+  <block wx:elif="{{list.length === 0}}">
+    <view class="card empty-state">
+      <view class="empty-title">还没有发布家充</view>
+      <view class="muted">发布您的家用充电桩，开始接受租用并获得收益</view>
+      <button class="btn" style="margin-top: 24rpx;" bindtap="goNew">立即发布</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view wx:for="{{list}}" wx:key="id" class="card">
+      <view class="between">
+        <view>
+          <view class="row" style="flex-wrap: wrap;">
+            <text class="brand">{{item.brand}}</text>
+            <text class="tag">{{item.power_kw}} kW</text>
+            <text class="tag">{{item.connector_type}}</text>
+          </view>
+          <view class="muted" style="margin-top: 6rpx;">{{item.location_desc}}</view>
+          <view wx:if="{{item.parking_number}}" class="muted">车位：{{item.parking_number}}</view>
+        </view>
+        <view class="toggle-wrap">
+          <switch
+            checked="{{item.is_shared}}"
+            color="#10b981"
+            bindchange="onToggle"
+            data-id="{{item.id}}"
+          />
+          <view class="muted small">{{item.is_shared ? '共享中' : '已关闭'}}</view>
+        </view>
+      </view>
+
+      <view class="fee-row">
+        <view class="fee-cell">
+          <view class="muted small">电费</view>
+          <view class="fee-val">{{item.electricity_price}} 元/度</view>
+        </view>
+        <view class="fee-divider"></view>
+        <view class="fee-cell">
+          <view class="muted small">服务费</view>
+          <view class="fee-val">{{item.service_fee}} 元/度</view>
+        </view>
+        <view class="fee-divider"></view>
+        <view class="fee-cell">
+          <view class="muted small">综合价</view>
+          <view class="fee-val price-blue">{{item.total_rate}} 元/度</view>
+        </view>
+      </view>
+
+      <view wx:if="{{item.available_slots.length > 0}}" class="slots">
+        <text wx:for="{{item.available_slots}}" wx:for-item="slot" wx:key="*this" class="tag">
+          {{slot.day}} {{slot.start}}–{{slot.end}}
+        </text>
+      </view>
+
+      <view class="row" style="gap: 16rpx; margin-top: 16rpx;">
+        <button class="btn btn-outline flex1" bindtap="goEdit" data-id="{{item.id}}">编辑</button>
+        <button class="btn btn-outline flex1" bindtap="goRequests" data-id="{{item.id}}">查看申请</button>
+      </view>
+    </view>
+  </block>
+</view>

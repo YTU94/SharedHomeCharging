@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "lib": ["ES2020"],
+    "strict": true,
+    "noImplicitAny": true,
+    "esModuleInterop": true,
+    "moduleResolution": "node",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "removeComments": false,
+    "sourceMap": true,
+    "outDir": "miniprogram",
+    "rootDir": "miniprogram",
+    "baseUrl": ".",
+    "paths": {
+      "*": ["miniprogram/*"]
+    },
+    "skipLibCheck": true,
+    "typeRoots": ["typings"]
+  },
+  "include": ["miniprogram/**/*.ts", "typings/**/*.d.ts"],
+  "exclude": ["node_modules"]
+}

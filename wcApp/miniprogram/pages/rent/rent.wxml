@@ -1,0 +1,82 @@
+<view class="page">
+  <view>
+    <view class="section-title">租用家充</view>
+    <view class="muted">找到 <text class="bold">{{filtered.length}}</text> 个可用家充</view>
+  </view>
+
+  <!-- 筛选 -->
+  <view class="card filter-card">
+    <view class="filter-item">
+      <view class="muted small">品牌筛选</view>
+      <picker
+        mode="selector"
+        range="{{brandOptions}}"
+        value="{{brandIndex}}"
+        bindchange="onBrandChange"
+      >
+        <view class="picker-input">{{brandOptions[brandIndex]}}</view>
+      </picker>
+    </view>
+    <view class="filter-item">
+      <view class="muted small">可用时段</view>
+      <picker
+        mode="selector"
+        range="{{dayOptions}}"
+        value="{{dayIndex}}"
+        bindchange="onDayChange"
+      >
+        <view class="picker-input">{{dayOptions[dayIndex]}}</view>
+      </picker>
+    </view>
+    <view wx:if="{{brandIndex > 0 || dayIndex > 0}}" class="link-row">
+      <text class="link" bindtap="resetFilter">清除筛选</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+
+  <view wx:elif="{{filtered.length === 0}}" class="card empty">
+    <view class="empty-title">没有找到符合条件的家充</view>
+    <view class="muted">请尝试调整筛选条件</view>
+  </view>
+
+  <view wx:else>
+    <view
+      wx:for="{{filtered}}"
+      wx:key="id"
+      class="card charger-card"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="between">
+        <view style="flex: 1;">
+          <view class="row" style="flex-wrap: wrap;">
+            <text class="brand">{{item.brand}}</text>
+            <text class="tag tag-primary">{{item.power_kw}} kW</text>
+            <text class="tag">{{item.connector_type}}</text>
+          </view>
+          <view class="muted" style="margin-top: 6rpx;">{{item.location_desc}}</view>
+          <view wx:if="{{item.parking_number}}" class="muted small">车位：{{item.parking_number}}</view>
+        </view>
+        <view class="price-block">
+          <view class="price">{{item.total_rate}}</view>
+          <view class="unit">元/度</view>
+        </view>
+      </view>
+
+      <view wx:if="{{item.available_slots.length > 0}}" class="slots">
+        <text wx:for="{{item.available_slots}}" wx:for-item="slot" wx:key="*this" class="tag">
+          {{slot.day}} {{slot.start}}–{{slot.end}}
+        </text>
+      </view>
+
+      <view class="between owner-row">
+        <view class="row">
+          <view class="avatar">{{item.owner_initial}}</view>
+          <view class="muted">{{item.owner_name}}</view>
+        </view>
+        <view class="link">查看详情 ›</view>
+      </view>
+    </view>
+  </view>
+</view>

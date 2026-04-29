@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/share/share",
+    "pages/rent/rent",
+    "pages/requests/requests",
+    "pages/notifications/notifications",
+    "pages/login/login",
+    "pages/register/register",
+    "pages/charger-detail/detail",
+    "pages/charger-form/form"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "家充共享平台",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f7f9"
+  },
+  "tabBar": {
+    "color": "#71717a",
+    "selectedColor": "#2563eb",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/share/share", "text": "我的共享" },
+      { "pagePath": "pages/rent/rent", "text": "租用充电" },
+      { "pagePath": "pages/requests/requests", "text": "我的申请" },
+      { "pagePath": "pages/notifications/notifications", "text": "通知" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

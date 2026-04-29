@@ -1,0 +1,160 @@
+<view class="page">
+  <!-- 位置信息 -->
+  <view class="card">
+    <view class="section-title">位置信息</view>
+    <view style="margin-top: 16rpx;">
+      <view class="label">地址描述 *</view>
+      <input
+        class="input"
+        value="{{form.location_desc}}"
+        bindinput="onField"
+        data-key="location_desc"
+        placeholder="如：上海市浦东新区xx小区xx号楼地下车库"
+      />
+    </view>
+    <view style="margin-top: 16rpx;">
+      <view class="label">车位号</view>
+      <input
+        class="input"
+        value="{{form.parking_number}}"
+        bindinput="onField"
+        data-key="parking_number"
+        placeholder="如：B1-023"
+      />
+    </view>
+  </view>
+
+  <!-- 充电桩信息 -->
+  <view class="card">
+    <view class="section-title">充电桩信息</view>
+
+    <view class="row" style="gap: 16rpx; margin-top: 16rpx;">
+      <view style="flex: 1;">
+        <view class="label">品牌 *</view>
+        <picker mode="selector" range="{{brands}}" value="{{brandIndex}}" bindchange="onBrand">
+          <view class="picker-input">{{brands[brandIndex]}}</view>
+        </picker>
+      </view>
+      <view style="flex: 1;">
+        <view class="label">功率 (kW) *</view>
+        <picker mode="selector" range="{{powers}}" value="{{powerIndex}}" bindchange="onPower">
+          <view class="picker-input">{{powers[powerIndex]}} kW</view>
+        </picker>
+      </view>
+    </view>
+
+    <view style="margin-top: 16rpx;">
+      <view class="label">接口类型</view>
+      <picker mode="selector" range="{{connectors}}" value="{{connectorIndex}}" bindchange="onConnector">
+        <view class="picker-input">{{connectors[connectorIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="row" style="gap: 16rpx; margin-top: 16rpx;">
+      <view style="flex: 1;">
+        <view class="label">电费 (元/度)</view>
+        <input
+          class="input"
+          type="digit"
+          value="{{form.electricity_price}}"
+          bindinput="onField"
+          data-key="electricity_price"
+        />
+      </view>
+      <view style="flex: 1;">
+        <view class="label">服务费 (元/度)</view>
+        <input
+          class="input"
+          type="digit"
+          value="{{form.service_fee}}"
+          bindinput="onField"
+          data-key="service_fee"
+        />
+      </view>
+    </view>
+
+    <view class="hint">
+      综合到手价：<text class="bold price-blue">{{total_rate}} 元/度</text>
+      （服务费 {{form.service_fee}} 元/度归您所有）
+    </view>
+  </view>
+
+  <!-- 可预约时段 -->
+  <view class="card">
+    <view class="between">
+      <view class="section-title">可预约时段</view>
+      <text class="link" bindtap="addSlot">+ 添加时段</text>
+    </view>
+
+    <view wx:for="{{slots}}" wx:for-item="slot" wx:for-index="i" wx:key="i" class="slot-row">
+      <picker
+        mode="selector"
+        range="{{days}}"
+        value="{{slot.dayIndex}}"
+        bindchange="onSlotDay"
+        data-i="{{i}}"
+      >
+        <view class="picker-input slot-day">{{days[slot.dayIndex]}}</view>
+      </picker>
+      <picker
+        mode="time"
+        value="{{slot.start}}"
+        bindchange="onSlotStart"
+        data-i="{{i}}"
+      >
+        <view class="picker-input slot-time">{{slot.start}}</view>
+      </picker>
+      <text class="muted">至</text>
+      <picker
+        mode="time"
+        value="{{slot.end}}"
+        bindchange="onSlotEnd"
+        data-i="{{i}}"
+      >
+        <view class="picker-input slot-time">{{slot.end}}</view>
+      </picker>
+      <view
+        wx:if="{{slots.length > 1}}"
+        class="slot-del"
+        bindtap="removeSlot"
+        data-i="{{i}}"
+      >×</view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="card">
+    <view class="section-title">备注说明</view>
+    <textarea
+      class="textarea"
+      style="margin-top: 12rpx;"
+      value="{{form.description}}"
+      bindinput="onField"
+      data-key="description"
+      placeholder="可以补充说明停车注意事项、进入方式、联系方式等..."
+      maxlength="200"
+      auto-height
+    />
+  </view>
+
+  <!-- 共享开关 -->
+  <view class="card between">
+    <view>
+      <view class="bold">立即开启共享</view>
+      <view class="muted small">开启后可被其他用户搜索和申请</view>
+    </view>
+    <switch checked="{{form.is_shared}}" color="#10b981" bindchange="onShareToggle" />
+  </view>
+
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+
+  <view class="row" style="gap: 16rpx;">
+    <button class="btn btn-outline flex1" bindtap="onCancel">取消</button>
+    <button
+      class="btn flex1"
+      loading="{{saving}}"
+      disabled="{{saving}}"
+      bindtap="onSubmit"
+    >{{isEdit ? '保存修改' : '发布家充'}}</button>
+  </view>
+</view>

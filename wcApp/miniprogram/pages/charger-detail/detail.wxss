@@ -1,0 +1,52 @@
+.brand { font-size: 36rpx; font-weight: 700; color: #18181b; margin-right: 12rpx; }
+.small { font-size: 22rpx; }
+.bold { font-weight: 600; color: #18181b; }
+.center { text-align: center; }
+.empty-title { font-weight: 600; font-size: 30rpx; }
+
+.price-block { text-align: right; min-width: 120rpx; }
+
+.fee-grid {
+  display: flex;
+  align-items: center;
+  background: #f4f4f5;
+  border-radius: 20rpx;
+  padding: 24rpx 16rpx;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+.fee-cell { flex: 1; text-align: center; }
+.fee-val { font-weight: 600; font-size: 26rpx; color: #18181b; margin-top: 4rpx; }
+.fee-divider { width: 2rpx; height: 56rpx; background: #e5e7eb; }
+.price-blue { color: #2563eb; }
+
+.slots { display: flex; flex-wrap: wrap; }
+
+.owner-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding-top: 24rpx;
+  margin-top: 16rpx;
+  border-top: 2rpx solid #e5e7eb;
+}
+.owner-avatar {
+  width: 72rpx; height: 72rpx; border-radius: 36rpx;
+  background: #dbeafe; color: #1d4ed8;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 30rpx;
+}
+.owner-name { font-weight: 600; font-size: 28rpx; color: #18181b; }
+
+.form-card { display: flex; flex-direction: column; gap: 8rpx; }
+
+.cost-card {
+  background: #f1f5f9;
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
+  margin-top: 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+.cost-divider { height: 2rpx; background: #e5e7eb; margin: 8rpx 0; }
